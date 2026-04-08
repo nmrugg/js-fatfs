@@ -122,7 +122,10 @@ int main() {
 	DEFINE_CONSTANT(ATA_GET_SN);
 
 	printf("\n};\n");
+	
 	// Wrapper code
+	
+	printf("if (typeof exports==='object'&&typeof module==='object'){module.exports=obj;}"); // For Node.js
 	printf("obj.create=createFatFs;return obj;}());");
 
 	return 0;
