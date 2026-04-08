@@ -1,9 +1,10 @@
 #include <stdio.h>
+#include <stddef.h>
 #include "ff.h"
 #include "diskio.h"
 
 void define_constant(const char* name, int value) {
-	printf("%s=%d,", name, value);
+	printf(" %s: %d,", name, value);
 }
 
 #define DEFINE_CONSTANT(name) define_constant(#name, name)
@@ -11,7 +12,8 @@ void define_constant(const char* name, int value) {
 #define DEFINE_OFFSET(type, member) define_constant("offsetof_" #type "_" #member, offsetof(type, member))
 
 int main() {
-	printf("\nexport const ");
+	printf("createFatFs.CONSTANTS = {\n");
+
 	// ffconf.h
 	DEFINE_CONSTANT(FF_MAX_SS);
 
@@ -119,5 +121,7 @@ int main() {
 	DEFINE_CONSTANT(ATA_GET_MODEL);
 	DEFINE_CONSTANT(ATA_GET_SN);
 
-	printf("create=Module;\n");
+	printf("\n};\n");
+
+	return 0;
 }
