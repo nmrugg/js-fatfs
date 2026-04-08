@@ -12,6 +12,7 @@ CONST_SRC := gen_constants.c
 BINDING_SRC := binding.c
 FATFS_SRCS := $(FATFS_DIR)/ff.c $(FATFS_DIR)/ffunicode.c
 POST_JS := post.js
+EXTERN_PRE_JS := extern-pre.js
 
 # Output files
 CONSTANTS := constants.js
@@ -51,6 +52,7 @@ $(CONSTANTS): $(CONST_SRC) $(FATFS_DIR)/ff.h $(FATFS_DIR)/ffconf.h
 $(TARGET): $(BINDING_SRC) $(FATFS_SRCS) $(CONSTANTS) $(POST_JS) | $(DIST_DIR)
 	@echo "Compiling FatFs with Emscripten..."
 	$(EMCC) -O2 -I$(FATFS_DIR) $(EMFLAGS) \
+		--extern-pre-js=$(EXTERN_PRE_JS) \
 		--post-js=$(POST_JS) \
 		--extern-post-js=$(CONSTANTS) \
 		-o $(TARGET) $(BINDING_SRC) $(FATFS_SRCS)

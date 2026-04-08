@@ -12,7 +12,7 @@ void define_constant(const char* name, int value) {
 #define DEFINE_OFFSET(type, member) define_constant("offsetof_" #type "_" #member, offsetof(type, member))
 
 int main() {
-	printf("createFatFs.CONSTANTS = {\n");
+	printf("var obj = {\n");
 
 	// ffconf.h
 	DEFINE_CONSTANT(FF_MAX_SS);
@@ -122,6 +122,8 @@ int main() {
 	DEFINE_CONSTANT(ATA_GET_SN);
 
 	printf("\n};\n");
+	// Wrapper code
+	printf("obj.create=createFatFs;return obj;}());");
 
 	return 0;
 }
