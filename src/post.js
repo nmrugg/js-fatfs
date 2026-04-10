@@ -78,4 +78,15 @@
 				abort(`invalid codepage ${Module['codepage']}`);
 		}
 	};
+
+	// ✅ ADD: Helper to get label string from buffer
+	Module['FS_getLabel'] = function(ptr) {
+		var result = "";
+		for (var i = 0; i < 11; i++) {
+			var charCode = HEAPU8[ptr + i];
+			if (charCode === 0) break;
+			result += String.fromCharCode(charCode);
+		}
+		return result.trim();
+	};
 }

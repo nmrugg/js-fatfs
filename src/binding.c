@@ -45,6 +45,15 @@ EMSCRIPTEN_KEEPALIVE int f_error_(FIL* fp) { return f_error(fp); }
 EMSCRIPTEN_KEEPALIVE FSIZE_t f_tell_(FIL* fp) { return f_tell(fp); }
 EMSCRIPTEN_KEEPALIVE FSIZE_t f_size_(FIL* fp) { return f_size(fp); }
 
+// ✅ ADD: Volume label functions
+EMSCRIPTEN_KEEPALIVE FRESULT f_getlabel_wrapper(const TCHAR* path, TCHAR* label, DWORD* vsn) {
+	return f_getlabel(path, label, vsn);
+}
+
+EMSCRIPTEN_KEEPALIVE FRESULT f_setlabel_wrapper(const TCHAR* label) {
+	return f_setlabel(label);
+}
+
 // FILINFO accessors
 EMSCRIPTEN_KEEPALIVE FSIZE_t FILINFO_fsize(FILINFO* fno) { return fno->fsize; }
 EMSCRIPTEN_KEEPALIVE WORD FILINFO_fdate(FILINFO* fno) { return fno->fdate; }
